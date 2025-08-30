@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="WhatsApp Image 2025-08-18 at 11.19.42_990ce9c8.ico"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canlı Altın ve Değerli Metal Fiyatları | Modern UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dark-bg: #143835;
+        --dark-card-bg: #0b2522b6;
+        --dark-text: #bd9f74;
+        --dark-highlight: #e6a954e5;
+        --dark-card-shadow: rgba(0, 0, 0, 0.4);
+
+        --price-up: #4caf50;
+        --price-down: #f44336;
+        --transition-duration: 0.4s;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--dark-bg);
+        color: var(--dark-text);
+        margin: 0;
+        padding: 0;
+        transition: background-color var(--transition-duration),
+          color var(--transition-duration);
+        position: relative;
+      }
+
+      .video-bg {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        min-width: 100%;
+        min-height: 100%;
+        width: auto;
+        height: auto;
+        z-index: -1;
+        background-color: var(--dark-bg);
+        background-size: cover;
+        opacity: 0.7;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 2rem;
+        gap: 20px;
+      }
+
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--dark-highlight);
+        letter-spacing: 1px;
+      }
+
+      h1 {
+        font-family: "Playfair Display", serif;
+        text-align: center;
+        font-size: 2.5rem;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: var(--dark-highlight);
+      }
+
+      .price-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+      }
+
+      .price-card {
+        background-color: var(--dark-card-bg);
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 8px 30px var(--dark-card-shadow);
+        transition: transform var(--transition-duration),
+          box-shadow var(--transition-duration);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        height: 150px;
+      }
+
+      .price-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 12px 40px var(--dark-card-shadow);
+      }
+
+      .card-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--dark-highlight);
+        margin-bottom: 1.5rem;
+      }
+
+      .price-values {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+        gap: 1rem;
+      }
+
+      .price-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+      }
+
+      .price-label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #888;
+        margin-bottom: 0.5rem;
+      }
+
+      .price-value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--dark-text);
+        word-break: break-all;
+      }
+
+      .alis-price {
+        color: var(--price-up);
+      }
+      .satis-price {
+        color: var(--price-down);
+      }
+
+      .last-updated {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: #aaa;
+      }
+
+      .image-card {
+        background-color: transparent;
+        box-shadow: none;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 200px;
+        overflow: hidden;
+      }
+      .image-card img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        border-radius: 15px;
+      }
+
+      @keyframes flash-up {
+        0% {
+          box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+        }
+        50% {
+          box-shadow: 0 0 20px 5px rgba(76, 175, 80, 0.7);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+        }
+      }
+
+      @keyframes flash-down {
+        0% {
+          box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7);
+        }
+        50% {
+          box-shadow: 0 0 20px 5px rgba(244, 67, 54, 0.7);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(244, 67, 54, 0);
+        }
+      }
+
+      .price-up {
+        animation: flash-up 1s ease-in-out;
+      }
+
+      .price-down {
+        animation: flash-down 1s ease-in-out;
+      }
+
+      @media (max-width: 768px) {
+        .logo {
+          font-size: 2rem;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+        .price-card,
+        .image-card {
+          padding: 1.5rem;
+          height: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <video autoplay muted loop class="video-bg">
+      <source
+        src="Moving Clouds Green Sky Motion Background Video.mp4"
+        type="video/mp4"
+      />
+      Tarayıcınız video etiketini desteklemiyor.
+    </video>
+
+    <div class="container">
+      <header class="header">
+        <div class="logo">Kafkas Kuyumculuk</div>
+      </header>
+
+      <h1>Canlı Altın Fiyatları</h1>
+
+      <div class="price-grid" id="price-grid"></div>
+
+      <p class="last-updated" id="last-updated">Yükleniyor...</p>
+    </div>
+
+    <script>
+      const lastUpdated = document.getElementById("last-updated");
+      const priceGrid = document.getElementById("price-grid");
+
+      const trackedPrices = {
+        hasAltin: {
+          title: "Has Altın",
+          name: "Has Altın",
+          id: "hasAltin",
+          alisCarpan: 1,
+          satisCarpan: 1,
+        },
+        gram: {
+          title: "Gram Altın",
+          name: "GRAM ALTIN",
+          id: "gram",
+          alisCarpan: 0.997,
+          satisCarpan: 1.007,
+        },
+        ceyrek: {
+          title: "Çeyrek Altın",
+          name: "YENİ ÇEYREK",
+          id: "ceyrek",
+          alisCarpan: 1.6,
+          satisCarpan: 1.65,
+        },
+        yarim: {
+          title: "Yarım Altın",
+          name: "YENİ YARIM",
+          id: "yarim",
+          alisCarpan: 3.2,
+          satisCarpan: 3.3,
+        },
+        image: { title: "logo", name: "logo", id: "image-card" },
+        tam: {
+          title: "Tam Altın",
+          name: "YENİ TAM",
+          id: "tam",
+          alisCarpan: 6.4,
+          satisCarpan: 6.6,
+        },
+        ata: {
+          title: "Ata Altın",
+          name: "YENİ ATA",
+          id: "ata",
+          alisCarpan: 6.6,
+          satisCarpan: 6.73,
+        },
+        resat: {
+          title: "Reşat Altın",
+          name: "ESKİ ATA",
+          id: "resat",
+          alisCarpan: 6.65,
+          satisCarpan: 6.8,
+        },
+        bilezik22: {
+          title: "22 Ayar Bilezik",
+          name: "22 AYAR",
+          id: "bilezik22",
+          alisCarpan: 0.905,
+          satisCarpan: 0.955,
+        },
+      };
+
+      function createPriceCards() {
+        priceGrid.innerHTML = "";
+        Object.values(trackedPrices).forEach((price) => {
+          if (price.id === "image-card") {
+            const imageCard = document.createElement("div");
+            imageCard.className = "image-card";
+            imageCard.id = "image-slot";
+            imageCard.innerHTML = `<img src="Screenshot_2025-08-27_165431-removebg-preview.png" alt="Kafkas Kuyumculuk Logo">`;
+            priceGrid.appendChild(imageCard);
+          } else {
+            const card = document.createElement("div");
+            card.className = "price-card";
+            card.innerHTML = `
+              <div class="card-title">${price.title}</div>
+              <div class="price-values">
+                <div class="price-item">
+                  <span class="price-label">Alış</span>
+                  <span class="price-value alis-price" id="${price.id}-alis">Yükleniyor...</span>
+                </div>
+                <div class="price-item">
+                  <span class="price-label">Satış</span>
+                  <span class="price-value satis-price" id="${price.id}-satis">Yükleniyor...</span>
+                </div>
+              </div>
+            `;
+            priceGrid.appendChild(card);
+          }
+        });
+      }
+
+      async function fetchGoldPrices() {
+        const apiUrl =
+          "https://harem-altin-live-gold-price-data.p.rapidapi.com/harem_altin/prices";
+
+        lastUpdated.textContent = "Güncelleniyor...";
+
+        try {
+          const response = await fetch(apiUrl, {
+            method: "GET",
+            headers: {
+              "x-rapidapi-host":
+                "harem-altin-live-gold-price-data.p.rapidapi.com",
+              "x-rapidapi-key":
+                "ef0db3b8e4msh88fea87579fc6a5p19cdfejsnc61aa2b83c8c",
+            },
+          });
+
+          if (!response.ok) {
+            throw new Error(
+              `HTTP Error: ${response.status} - ${response.statusText}`
+            );
+          }
+
+          const data = await response.json();
+
+          if (data && data.data) {
+            const result = data.data;
+            const hasAltin = result.find((item) => item.key === "Has Altın");
+
+            if (!hasAltin || !hasAltin.buy || !hasAltin.sell) {
+              throw new Error("Has Altın fiyatı API'den alınamadı.");
+            }
+
+            const hasAlisFiyat =
+              parseFloat(hasAltin.buy.replace(",", ".")) || 0;
+            const hasSatisFiyat =
+              parseFloat(hasAltin.sell.replace(",", ".")) || 0;
+
+            Object.values(trackedPrices).forEach((priceObj) => {
+              if (priceObj.id === "image-card") {
+                return;
+              }
+
+              const alisElement = document.getElementById(
+                `${priceObj.id}-alis`
+              );
+              const satisElement = document.getElementById(
+                `${priceObj.id}-satis`
+              );
+              const cardElement = alisElement
+                ? alisElement.closest(".price-card")
+                : null;
+
+              if (alisElement && satisElement) {
+                let newAlis, newSatis;
+
+                if (priceObj.id === "hasAltin") {
+                  newAlis = parseFloat(hasAltin.buy.replace(",", "."));
+                  newSatis = parseFloat(hasAltin.sell.replace(",", "."));
+                } else {
+                  newAlis = hasAlisFiyat * priceObj.alisCarpan;
+                  newSatis = hasSatisFiyat * priceObj.satisCarpan;
+                }
+
+                const previousAlis = parseFloat(
+                  alisElement.dataset.previousPrice || "0"
+                );
+                const previousSatis = parseFloat(
+                  satisElement.dataset.previousPrice || "0"
+                );
+
+                if (cardElement) {
+                  cardElement.classList.remove("price-up", "price-down");
+                  if (newAlis > previousAlis || newSatis > previousSatis) {
+                    cardElement.classList.add("price-up");
+                  } else if (
+                    newAlis < previousAlis ||
+                    newSatis < previousSatis
+                  ) {
+                    cardElement.classList.add("price-down");
+                  }
+                }
+
+                alisElement.textContent = newAlis.toLocaleString("tr-TR", {
+                  minimumFractionDigits: 3,
+                  maximumFractionDigits: 3,
+                });
+                satisElement.textContent = newSatis.toLocaleString("tr-TR", {
+                  minimumFractionDigits: 3,
+                  maximumFractionDigits: 3,
+                });
+
+                alisElement.dataset.previousPrice = newAlis;
+                satisElement.dataset.previousPrice = newSatis;
+              }
+            });
+
+            const now = new Date();
+            const formattedDate = `${now.toLocaleDateString(
+              "tr-TR"
+            )} ${now.toLocaleTimeString("tr-TR")}`;
+            lastUpdated.textContent = `Son Güncelleme: ${formattedDate}`;
+          } else {
+            throw new Error("API'den beklenen veri yapısı gelmedi.");
+          }
+        } catch (error) {
+          console.error("Fiyatlar alınamadı:", error);
+          const priceElements = document.querySelectorAll(".price-value");
+          priceElements.forEach((element) => {
+            element.textContent = "Hata!";
+          });
+          lastUpdated.textContent = "Hata: Fiyatlar alınamadı.";
+        }
+      }
+
+      createPriceCards();
+      fetchGoldPrices();
+
+      setInterval(fetchGoldPrices, 10000);
+    </script>
+  </body>
+</html>
